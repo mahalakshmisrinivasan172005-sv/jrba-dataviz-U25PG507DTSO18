@@ -80,18 +80,23 @@ def pct_share(values):
 
 
 
+
 def moving_average(values, window=7):
-    """Trailing moving average: position i is the mean of values[i - window + 1] to values[i]
-    (the current value and the window - 1 values before it), rounded to 2 decimals.
-    The first window - 1 positions are None. The result has the same length as values."""
+    """Calculate a trailing moving average."""
+    if window <= 0:
+        raise ValueError("window must be positive")
+
     out = []
+
     for i in range(len(values)):
         if i < window - 1:
             out.append(None)
         else:
-            part = values[i - window:i]
+            part = values[i - window + 1:i + 1]
             out.append(round(sum(part) / window, 2))
+
     return out
+
 
 
 def scale_colour(value, vmin, vmax, low="#FFFFFF", high="#0072B2"):

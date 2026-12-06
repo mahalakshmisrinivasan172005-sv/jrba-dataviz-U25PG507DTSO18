@@ -66,3 +66,13 @@ def test_pct_share_uses_total():
 
 def test_pct_share_equal_values():
     assert viz_utils.pct_share([10, 10]) == [50.0, 50.0]    
+    
+def test_moving_average_window_three():
+    assert viz_utils.moving_average([1, 2, 3, 4, 5], 3) == [
+        None, None, 2.0, 3.0, 4.0
+    ]
+
+
+def test_moving_average_default_window():
+    result = viz_utils.moving_average([1, 2, 3, 4, 5, 6, 7], 7)
+    assert result == [None, None, None, None, None, None, 4.0]    
