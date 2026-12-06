@@ -76,3 +76,10 @@ def test_moving_average_window_three():
 def test_moving_average_default_window():
     result = viz_utils.moving_average([1, 2, 3, 4, 5, 6, 7], 7)
     assert result == [None, None, None, None, None, None, 4.0]    
+    
+def test_scale_colour_with_nonzero_minimum():
+    assert viz_utils.scale_colour(50, 0, 100) == "#80B8D8"
+
+
+def test_scale_colour_midpoint_of_nonzero_range():
+    assert viz_utils.scale_colour(150, 100, 200) == "#80B8D8"    
