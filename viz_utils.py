@@ -53,14 +53,19 @@ def format_inr(amount):
 
 
 
+
 def nice_ceiling(x):
-    """Smallest 'nice' axis limit >= x, for x > 0: 1, 2, 2.5 or 5 times a power of 10.
-    87 -> 100, 250 -> 250, 1234567 -> 2000000. A value that is already nice stays the same."""
+    """Return the next suitable rounded-up axis maximum."""
+    if x <= 0:
+        raise ValueError("x must be positive")
+
     exp = math.floor(math.log10(x))
-    f = x / 10 ** exp
+    f = x / (10 ** exp)
+
     for step in (1, 2, 2.5, 5, 10):
-        if f < step:
-            return step * 10 ** exp
+        if f <= step:
+            return step * (10 ** exp)
+
 
 
 def pct_share(values):

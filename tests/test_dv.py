@@ -48,3 +48,14 @@ def test_hex_to_rgb_without_hash():
 
 def test_hex_to_rgb_three_digit():
     assert viz_utils.hex_to_rgb("#fff") == (255, 255, 255)
+
+def test_nice_ceiling_exact_value():
+    assert viz_utils.nice_ceiling(250) == 250
+
+
+def test_nice_ceiling_rounds_up():
+    assert viz_utils.nice_ceiling(87) == 100
+
+
+def test_nice_ceiling_large_number():
+    assert viz_utils.nice_ceiling(1234567) == 2000000
