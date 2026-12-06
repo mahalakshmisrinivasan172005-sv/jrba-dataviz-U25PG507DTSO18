@@ -1,0 +1,50 @@
+
+import matplotlib
+matplotlib.use("Agg")
+
+import pandas as pd
+import pytest
+
+import charts
+import dashboard
+import redesign
+import story
+import viz_utils
+
+
+@pytest.fixture(scope="module")
+def sales():
+    return charts.load_sales()
+
+
+def test_total_revenue(sales):
+    assert int(sales["revenue"].sum()) == 124582860
+
+
+def test_format_inr_indian_grouping():
+    assert viz_utils.format_inr(1234567) == "₹12,34,567"
+
+
+def test_lie_factor_axis_from_zero_is_one():
+    assert redesign.lie_factor(100, 150, 0) == 1.0
+
+
+def test_dashboard_has_one_option_per_outlet(sales):
+    outlets = sorted(sales["outlet"].unique())
+    assert dashboard.outlet_options(sales) == ["All outlets"] + outlets
+
+
+# ---- My own tests below ----
+
+# Bug 1: hex_to_rgb should accept colours with and without #.
+
+def test_hex_to_rgb_with_hash():
+    assert viz_utils.hex_to_rgb("#E69F00") == (230, 159, 0)
+
+
+def test_hex_to_rgb_without_hash():
+    assert viz_utils.hex_to_rgb("E69F00") == (230, 159, 0)
+
+
+def test_hex_to_rgb_three_digit():
+    assert viz_utils.hex_to_rgb("#fff") == (255, 255, 255)

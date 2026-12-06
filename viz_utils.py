@@ -10,12 +10,20 @@ CATEGORY_COLOURS = {"Filter Coffee": "#0072B2", "Cold Coffee": "#E69F00", "Tiffi
                     "Snacks": "#D55E00", "Sweets": "#CC79A7"}
 
 
+
 def hex_to_rgb(colour):
-    """'#E69F00' or 'E69F00' -> (230, 159, 0). The 3-digit form '#fff' means '#ffffff'."""
-    h = colour
+    """Convert a hex colour string into an RGB tuple."""
+    h = colour.lstrip("#")
+
     if len(h) == 3:
         h = "".join(ch * 2 for ch in h)
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+    return (
+        int(h[0:2], 16),
+        int(h[2:4], 16),
+        int(h[4:6], 16)
+    )
+
 
 
 def rgb_to_hex(rgb):
