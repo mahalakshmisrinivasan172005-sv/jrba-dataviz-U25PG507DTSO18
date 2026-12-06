@@ -59,3 +59,10 @@ def test_nice_ceiling_rounds_up():
 
 def test_nice_ceiling_large_number():
     assert viz_utils.nice_ceiling(1234567) == 2000000
+    
+def test_pct_share_uses_total():
+    assert viz_utils.pct_share([1, 1, 2]) == [25.0, 25.0, 50.0]
+
+
+def test_pct_share_equal_values():
+    assert viz_utils.pct_share([10, 10]) == [50.0, 50.0]    
