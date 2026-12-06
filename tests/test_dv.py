@@ -82,4 +82,16 @@ def test_scale_colour_with_nonzero_minimum():
 
 
 def test_scale_colour_midpoint_of_nonzero_range():
-    assert viz_utils.scale_colour(150, 100, 200) == "#80B8D8"    
+    assert viz_utils.scale_colour(150, 100, 200) == "#80B8D8"
+    
+def test_pct_share_zero_total_raises_error():
+    with pytest.raises(ValueError):
+        viz_utils.pct_share([0, 0, 0])        
+        
+def test_charts_main_prints_total_revenue(capsys):
+    result = charts.main()
+
+    captured = capsys.readouterr()
+
+    assert result == 0
+    assert "Total revenue: Rs 124582860" in captured.out        
