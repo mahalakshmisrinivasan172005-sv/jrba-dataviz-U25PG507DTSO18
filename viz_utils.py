@@ -31,13 +31,26 @@ def rgb_to_hex(rgb):
     return "#" + "".join(f"{int(v):02X}" for v in rgb)
 
 
+
 def format_inr(amount):
-    """Whole rupees in the Indian digit grouping: 1234567 -> '₹12,34,567', 999 -> '₹999'.
-    Rounds to the nearest rupee first. Negative amounts get a minus sign: '-₹1,500'."""
+    """Format a number using Indian comma grouping."""
     n = int(round(amount))
     sign = "-" if n < 0 else ""
-    s = f"{abs(n):,}"
+    s = str(abs(n))
+
+    if len(s) > 3:
+        last_three = s[-3:]
+        remaining = s[:-3]
+
+        groups = []
+        while remaining:
+            groups.insert(0, remaining[-2:])
+            remaining = remaining[:-2]
+
+        s = ",".join(groups) + "," + last_three
+
     return f"{sign}₹{s}"
+
 
 
 def nice_ceiling(x):
